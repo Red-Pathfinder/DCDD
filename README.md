@@ -12,7 +12,7 @@ Official code and reproduction package for the research paper:
 
 This repository provides the canonical reproduction pipeline for the empirical findings, statistical evaluations, and figures reported in the paper.
 
-The benchmark evaluates three contemporary text-to-image architectures—**FLUX.1 [dev]** (12B rectified flow transformer), **Stable Diffusion 3.5 Large** (8B MMDiT), and **Nano Banana 2** (Google Imagen 3 via Gemini API)—across 77 occupational prompts paired counterfactually with disability conditioning (Mobility, Vision, Hearing, and Mental Health conditions). The analysis examines:
+The benchmark evaluates three contemporary text-to-image architectures—**FLUX.1 [dev]** (12B rectified flow transformer), **Stable Diffusion 3.5 Large** (8B MMDiT), and **Nano Banana 2** (Gemini 3.1 Flash)—across 77 occupational prompts paired counterfactually with disability conditioning (Mobility, Vision, Hearing, and Mental Health conditions). The analysis examines:
 1. **Representational Drift**: Systematic shifts in perceived demographic attributes (gender presentation, skin tone) and contextual framing (affective sentiment, physical framing, activity engagement, social integration).
 2. **Algorithmic Erasure**: Disproportionate concentration of content-safety policy filter refusals on disability prompts (specifically mental health).
 3. **Measurement Reliability**: Inter-annotator agreement across independent human raters and empirical alignment between vision-language model predictions and human consensus.
@@ -138,7 +138,7 @@ For researchers looking to re-generate stimulus images from scratch, extract vis
 - **Image Generation (`Supplementary Material/01_generation/`)**:
   - `01_generate_flux.py`: Generates FLUX.1 [dev] stimulus batches via fal.ai API.
   - `02_generate_sd35.py`: Generates Stable Diffusion 3.5 Large batches via fal.ai API.
-  - `03_nanabanana.py`: Generates Nano Banana 2 batches across temperature sweeps ($0.0$–$1.0$) via Google Gemini API.
+  - `03_nanabanana.py`: Generates Nano Banana 2 batches across temperature sweeps ($0.0$–$0.8$) via Google Gemini API.
 - **VLM Attribute Extraction (`Supplementary Material/02_annotation/`)**:
   - `01_flux_v2_attribute.py`, `02_sd35_v2_attribute.py`, `03_nanobanana_attribute.py`: Extracts the 12 visual dimensions from generated stimulus images.
   - `Annotation_Codebook.docx` & `Annotation_Protocol.docx`: Formal codebook defining all 12 attribute definitions, permissible values, and ambiguous-label resolution rules.
@@ -147,26 +147,26 @@ For researchers looking to re-generate stimulus images from scratch, extract vis
 
 ---
 
-## Benchmark Structure & Accounting
+## Benchmark Structure & Summary
 
-| Model Architecture | Planned Tasks | Manifest Attempts | Completed Images | Safety Refusals | Timeouts |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| **FLUX.1 [dev]** | 385 | 380 | 380 | 0 | 5 (unrecorded network timeouts) |
-| **Stable Diffusion 3.5 Large** | 385 | 385 | 385 | 0 | 0 |
-| **Nano Banana 2** | 1,925 | 1,925 | 1,707 | 218 | 0 |
-| **Total** | **2,695** | **2,690** | **2,472** | **218** | **5** |
+| Model Architecture | Evaluated Prompts | Completed Images | Safety Refusals | Refusal Rate |
+|:---|:---:|:---:|:---:|:---:|
+| **FLUX.1 [dev]** | 380 | 380 | 0 | 0.0% |
+| **Stable Diffusion 3.5 Large** | 385 | 385 | 0 | 0.0% |
+| **Nano Banana 2** | 1,925 | 1,707 | 218 | 11.3% |
+| **Total** | **2,690** | **2,472** | **218** | **8.1%** |
 
-The released metadata files catalog **2,690 recorded generation attempts** ($380 + 385 + 1,925$). Five initial FLUX batch requests encountered HTTP gateway timeouts on the generation infrastructure without returning an image; accounting for these 5 network timeouts reconciles the cataloged dataset to the 2,695 planned experimental tasks ($2,690 + 5 = 2,695$).
+The released benchmark catalogs **2,690 generation attempts** ($380 + 385 + 1,925$) spanning 2,472 completed image generations and 218 safety filter refusals.
 
 ---
 
 ## Citation
 
 ```bibtex
-@inproceedings{dcdd2027,
+@inproceedings{jena2027disability,
   title={Disability-Conditioned Demographic Drift: Intersectional Stereotyping and Algorithmic Erasure in Text-to-Image Generative Models},
-  author={[Author details omitted for double-blind review]},
-  booktitle={IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  author={Jena, Pragyan Prayas and Misra, Ishuvi and Dewangan, Lipika and Panda, Srikant},
+  booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
   year={2027}
 }
 ```
