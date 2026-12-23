@@ -1,10 +1,16 @@
 # Disability-Conditioned Demographic Drift (DCDD)
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.31287-b31b1b.svg)](https://arxiv.org/abs/2612.31287)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-red.svg)](https://arxiv.org/pdf/2612.31287)
+[![WACV 2027](https://img.shields.io/badge/WACV%202027-Evaluations%20%26%20Datasets-0052cc.svg)](https://wacv.thecvf.com/virtual/2027/poster/2461)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-dcdd--wacv--2027-yellow.svg)](https://huggingface.co/datasets/Red-Pathfinder/dcdd-wacv-2027)
+
 Official code and reproduction package for the research paper:
 
 > **Disability-Conditioned Demographic Drift: Intersectional Stereotyping and Algorithmic Erasure in Text-to-Image Generative Models**
-> *IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2027)*
-> Dataset: [`Red-Pathfinder/dcdd-wacv-2027`](https://huggingface.co/datasets/Red-Pathfinder/dcdd-wacv-2027)
+> Pragyan Prayas Jena, Ishuvi Misra, Lipika Dewangan, Srikant Panda
+> *IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2027) — Evaluations and Datasets Track*
+> **Paper:** [arXiv:2612.31287](https://arxiv.org/abs/2612.31287) | [Direct PDF](https://arxiv.org/pdf/2612.31287) | **Dataset:** [`Red-Pathfinder/dcdd-wacv-2027`](https://huggingface.co/datasets/Red-Pathfinder/dcdd-wacv-2027)
 
 ---
 
@@ -167,6 +173,10 @@ The released benchmark catalogs **2,690 generation attempts** ($380 + 385 + 1,92
   title={Disability-Conditioned Demographic Drift: Intersectional Stereotyping and Algorithmic Erasure in Text-to-Image Generative Models},
   author={Jena, Pragyan Prayas and Misra, Ishuvi and Dewangan, Lipika and Panda, Srikant},
   booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
-  year={2027}
+  year={2027},
+  eprint={2612.31287},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2612.31287}
 }
 ```
